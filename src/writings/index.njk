@@ -1,0 +1,63 @@
+---
+layout: base.njk
+title: Writings
+description: Essays, commentaries, reflections, and publications by Mark Pangarungan.
+pagination:
+  data: collections.writingsNewest
+  size: 12
+  alias: posts
+  generatePageOnEmptyData: true
+permalink: "/writings/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
+---
+<section class="page-hero"><p class="eyebrow">IDEAS AND PERSPECTIVES</p><h1>Writings</h1><p>Essays, commentaries, reflections, and selected publications by Mark Pangarungan, preserved with their original publication details.</p></section>
+<section class="section archive-listing">
+  {% if posts.length and pagination.pageNumber == 0 %}
+    {% set featured = posts[0] %}
+    <article class="writing-featured">
+      <a class="writing-featured-image" href="{{ featured.url }}" aria-label="Read {{ featured.data.title }}">
+        {% if featured.data.featuredImage %}
+          <img src="{{ featured.data.featuredImage }}" alt="{{ featured.data.imageAlt or featured.data.title }}">
+        {% else %}
+          <span class="post-image-placeholder" aria-hidden="true"><span class="placeholder-seal">P</span><small>PANGARUNGAN DIGITAL HERITAGE</small></span>
+        {% endif %}
+      </a>
+      <div class="writing-featured-content">
+        <p class="eyebrow">EDITOR'S FEATURE</p>
+        <div class="post-meta"><span>{{ featured.data.category or "Commentary" }}</span><span class="meta-dot">•</span><time datetime="{{ (featured.data.facebookDate or featured.date) | dateISO }}">Posted on Facebook · {{ (featured.data.facebookDate or featured.date) | dateDisplay }}</time></div>
+        <h2><a href="{{ featured.url }}">{{ featured.data.title }}</a></h2>
+        <p class="writing-featured-excerpt">{{ (featured.data.excerpt or featured.templateContent) | striptags | wordExcerpt(65) }}</p>
+        <a class="post-read-more" href="{{ featured.url }}">Read featured article <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  {% endif %}
+
+  {% if posts.length > 1 or (posts.length and pagination.pageNumber > 0) %}
+    <div class="archive-listing-heading">
+      <div><p class="eyebrow">THE WRITING ARCHIVE</p><h2>{% if pagination.pageNumber == 0 %}More writings{% else %}More writings{% endif %}</h2></div>
+      <span>Page {{ pagination.pageNumber | paginationLabel }}</span>
+    </div>
+  {% elif not posts.length %}
+    <div class="archive-listing-heading"><div><p class="eyebrow">THE WRITING ARCHIVE</p><h2>Latest writings</h2></div><span>Page {{ pagination.pageNumber | paginationLabel }}</span></div>
+  {% endif %}
+
+  <div class="postcard-grid">
+    {% for post in posts %}
+      {% if not (pagination.pageNumber == 0 and loop.index0 == 0) %}
+        <article class="post-card">
+          <a class="post-card-image" href="{{ post.url }}" aria-label="Read {{ post.data.title }}">
+            {% if post.data.featuredImage %}<img src="{{ post.data.featuredImage }}" alt="{{ post.data.imageAlt or post.data.title }}" loading="lazy">{% else %}<span class="post-image-placeholder" aria-hidden="true"><span class="placeholder-seal">P</span><small>PANGARUNGAN DIGITAL HERITAGE</small></span>{% endif %}
+          </a>
+          <div class="post-card-content"><div class="post-meta"><span>{{ post.data.category or "Commentary" }}</span><span class="meta-dot">•</span><time datetime="{{ (post.data.facebookDate or post.date) | dateISO }}">Posted on Facebook · {{ (post.data.facebookDate or post.date) | dateDisplay }}</time></div><h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3><p class="post-excerpt">{{ (post.data.excerpt or post.templateContent) | striptags | wordExcerpt(40) }}</p><a class="post-read-more" href="{{ post.url }}">Read more <span aria-hidden="true">→</span></a></div>
+        </article>
+      {% endif %}
+    {% else %}
+      <div class="empty-writings"><span class="empty-mark">P</span><h3>No writings have been published yet.</h3><p>The archive will be populated with approved articles and commentaries.</p></div>
+    {% endfor %}
+  </div>
+
+  {% if pagination.href.previous or pagination.href.next %}<nav class="pagination-nav" aria-label="Writings pages">
+    {% if pagination.href.previous %}<a class="pagination-link" href="{{ pagination.href.previous }}">← Newer posts</a>{% else %}<span></span>{% endif %}
+    <span class="pagination-current">Page {{ pagination.pageNumber | paginationLabel }}</span>
+    {% if pagination.href.next %}<a class="pagination-link" href="{{ pagination.href.next }}">Older posts →</a>{% else %}<span></span>{% endif %}
+  </nav>{% endif %}
+</section>

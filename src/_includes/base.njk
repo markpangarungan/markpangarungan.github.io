@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} | {% endif %}Pangarungan Digital Heritage</title>
+  <meta name="description" content="{{ description or 'Preserving the writings, history, genealogy, and heritage of the Pangarungan family.' }}">
+  <meta name="theme-color" content="#153f35"><meta property="og:site_name" content="Pangarungan Digital Heritage"><meta property="og:title" content="{% if title %}{{ title }} | {% endif %}Pangarungan Digital Heritage"><meta property="og:description" content="{{ description or 'Preserving knowledge, honoring ancestry, connecting generations.' }}"><meta property="og:type" content="website">
+  <link rel="icon" href="/assets/images/pangarungan-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  {% include "header.njk" %}<main id="main-content">{{ content | safe }}</main>{% include "footer.njk" %}
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

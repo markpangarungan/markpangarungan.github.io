@@ -1,0 +1,15 @@
+---
+layout: base.njk
+---
+<article class="article-detail">
+  <header class="article-detail-header">
+    <p class="eyebrow">{{ category or "WRITING" }}{% if facebookDate or date %} · {{ (facebookDate or date) | dateDisplay }}{% endif %}</p>
+    <h1>{{ title }}</h1>
+    {% if subtitle %}<p class="article-subtitle">{{ subtitle }}</p>{% endif %}
+    <p class="article-byline">By {{ author or "Mark Pangarungan" }} <span>·</span> Originally published on Facebook{% if facebookDate %} on {{ facebookDate | dateDisplay }}{% endif %}</p>
+  </header>
+  {% if featuredImage %}<figure class="article-featured-image"><img src="{{ featuredImage }}" alt="{{ imageAlt or title }}">{% if imageCaption %}<figcaption>{{ imageCaption }}</figcaption>{% endif %}</figure>{% endif %}
+  <div class="article-detail-body">{{ content | safe }}</div>
+  {% if facebookUrl %}<p class="article-source"><strong>Original publication:</strong> <a href="{{ facebookUrl }}" target="_blank" rel="noopener noreferrer">View the original Facebook post ↗</a></p>{% endif %}
+  <div class="article-back"><a class="text-link" href="/writings/">← Back to all writings</a></div>
+</article>
