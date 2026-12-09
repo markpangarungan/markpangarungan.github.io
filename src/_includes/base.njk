@@ -1,15 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>{% if title %}{{ title }} | {% endif %}Pangarungan Digital Heritage</title>
+
   <meta name="description" content="{{ description or 'Preserving the writings, history, genealogy, and heritage of the Pangarungan family.' }}">
-  <meta name="theme-color" content="#153f35"><meta property="og:site_name" content="Pangarungan Digital Heritage"><meta property="og:title" content="{% if title %}{{ title }} | {% endif %}Pangarungan Digital Heritage"><meta property="og:description" content="{{ description or 'Preserving knowledge, honoring ancestry, connecting generations.' }}"><meta property="og:type" content="website">
-  <link rel="icon" href="/assets/images/pangarungan-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/css/style.css">
+  <meta name="theme-color" content="#153f35">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://markpangarungan.github.io{{ page.url }}">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="Pangarungan Digital Heritage">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ socialTitle or ((title ~ ' | ') if title else '') ~ 'Pangarungan Digital Heritage' }}">
+  <meta property="og:description" content="{{ description or 'Preserving the writings, history, genealogy, and heritage of the Pangarungan family.' }}">
+  <meta property="og:url" content="https://markpangarungan.github.io{{ page.url }}">
+  <meta property="og:image" content="https://markpangarungan.github.io/assets/images/og-banner.png">
+  <meta property="og:image:secure_url" content="https://markpangarungan.github.io/assets/images/og-banner.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pangarungan Digital Heritage, History, Legacy, Writings, Family">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ socialTitle or ((title ~ ' | ') if title else '') ~ 'Pangarungan Digital Heritage' }}">
+  <meta name="twitter:description" content="{{ description or 'Preserving the writings, history, genealogy, and heritage of the Pangarungan family.' }}">
+  <meta name="twitter:image" content="https://markpangarungan.github.io/assets/images/og-banner.png">
+  <meta name="twitter:image:alt" content="Pangarungan Digital Heritage editorial banner">
+
+  <link rel="icon" href="/assets/images/pangarungan-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
+
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  {% include "header.njk" %}<main id="main-content">{{ content | safe }}</main>{% include "footer.njk" %}
+
+  {% include "header.njk" %}
+
+  <main id="main-content">{{ content | safe }}</main>
+
+  {% include "footer.njk" %}
+
   <script src="/assets/js/main.js" defer></script>
 </body>
 </html>
